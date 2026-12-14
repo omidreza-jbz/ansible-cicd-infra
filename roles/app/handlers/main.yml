@@ -3,4 +3,4 @@
 # handlers file for roles/app
 - name: nginx reload
   service: nginx
-  state: reloaded
+    state: reloaded
