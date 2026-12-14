@@ -46,7 +46,7 @@
       DB_HOST: "{{ hostvars['host2']['ansible_host'] }}"
       DB_NAME: "{{ db_name }}"
       DB_USER: "{{ db_user }}"
-      DB_PASSWORD: "{{ db_password }}"
+      DB_PASSWORD: "{{ db_password | string }}"
 - name: ---- setting up firewall and opening port 5000 ----
   ufw:
     rule: allow
