@@ -10,7 +10,7 @@
     state: present
 - name: ---- start docker ----
   service:
-    name: docer
+    name: docker
     state: started
     enabled: yes
 - name: ---- setting up firewall and opening port 80 ----
