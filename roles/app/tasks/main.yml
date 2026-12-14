@@ -6,7 +6,7 @@
     name:
       - nginx
       - docker.io
-      - python3.docker
+      - python3-docker
     state: present
 - name: ---- start docker ----
   service:
