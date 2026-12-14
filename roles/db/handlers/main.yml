@@ -2,5 +2,6 @@
 ---
 # handlers file for roles/db
 - name: restart postgresql
-  service: postgresql
+  service: 
+    name: postgresql
     state: restart

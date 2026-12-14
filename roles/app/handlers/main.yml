@@ -2,5 +2,6 @@
 ---
 # handlers file for roles/app
 - name: nginx reload
-  service: nginx
+  service: 
+    name: nginx
     state: reloaded
