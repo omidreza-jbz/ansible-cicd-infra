@@ -1,0 +1,45 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/db
+- name: ---- install postgresql ----
+  apt:
+    name:
+      - postgresql
+      - python3-psycopg2
+    state: present
+- name: ---- setting up postgresql ----
+  lineinfile:
+    path: /etc/postgresql/{{ postgresql_version | default('18') }}/main/postgresql.conf
+    regexp: '^#?listen_addresses\s*='
+    line: "listen_addresses = '*'"
+  notify: restart postgresql
+- name: ---- allow web server network in pg-hba.conf ----
+  lineinfile:
+    path: /etc/postgresql/{{ postgresql_version | default('18') }}/main/pg_hba.conf
+    line: "host {{ db_name }}   {{db_user}}   {{ allowed_network }}   scram-sha-256"
+    state: present
+  notify: restart postgresql
+- name: ---- setting up firewall ----
+  ufw:
+    rule: allow
+    port: '5432'
+    proto: tcp
+    from_ip: "{{ hostvars['host1']['ansible_host']}}"
+- name: ---- postgresql database setup ----
+  postgresql_db:
+    name: "{{ db_name }}"
+    state: present
+  become_user: postgresql
+- name: ---- postgresql database user ----
+  postgresql_user:
+    db: "{{ db_name }}"
+    name: "{{ db_user }}"
+    password: "{{ db_password }}"
+    state: present
+  become_user: postgresql
+- name: ---- postgress user privilage
+  postgresql_db:
+    name: "{{ db_name }}"
+    owner: "{{ db_user }}"
+    state: present
+  become_user: postgresql

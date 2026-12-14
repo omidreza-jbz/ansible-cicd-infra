@@ -1,0 +1,67 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/app
+- name: ---- install nginx and docker ----
+  apt:
+    name:
+      - nginx
+      - docker.io
+      - python3.docker
+    state: present
+- name: ---- start docker ----
+  service:
+    name: docer
+    state: started
+    enabled: yes
+- name: ---- setting up firewall and opening port 80 ----
+  ufw:
+    rule: allow
+    port: '80'
+    proto: tcp
+- name: ---- copy application source docker image ----
+  copy:
+    src: "{{ playbook_dir }}/app_src/"
+    dest: /opt/webapp/
+- name: ---- build application docker image ----
+  docker_image:
+    name: cicd_webapp
+    tag: latest
+    source: build
+    build:
+      path: /opt/webapp/
+    force_source: yes
+- name: ---- run application container ----
+  docker_container:
+    name: cicd_webapp
+    image: cicd-webapp:latest
+    state: started
+    restart_policy: always
+    recreate: yes
+    ports:
+      - 127.0.0.1:5000:5000
+    env:
+      DB_HOST: "{{ hostvars['host2']['ansible_host'] }}"
+      DB_NAME: "{{ db_name }}"
+      DB_USER: "{{ db_user }}"
+      DB_PASSWORD: "{{ db_password }}"
+- name: ---- setting up firewall and opening port 5000 ----
+  ufw:
+    rule: allow
+    port: 5000
+    proto: tcp
+- name: ---- configure nginx reverse proxy
+  template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/sites_available/webapp
+  notify: nginx reload
+- name: ---- setting up nginx ----
+  file:
+    src: /etc/nginx/sites_available/webapp
+    dest: /etc/nginx/sites_enabled/webapp
+    state: link
+  notify: nginx reload
+- name: ----- remove default nginx web
+  file:
+    path: /etc/nginx/sites_enabled/default
+    state: absent
+  notify: nginx reload

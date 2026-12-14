@@ -1,0 +1,10 @@
+- name: ---- installing nginx and docker on host1 ----
+  hosts: webserver
+  become: yes
+  roles:
+    - app
+- name: ---- database instalation and configuration ----
+  hosts: dbservers
+  become: yes
+  roles:
+    - db
