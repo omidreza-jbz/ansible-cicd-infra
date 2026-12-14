@@ -36,7 +36,7 @@
 - name: ---- run application container ----
   docker_container:
     name: cicd_webapp
-    image: cicd-webapp:latest
+    image: cicd_webapp:latest
     state: started
     restart_policy: always
     recreate: yes
@@ -50,7 +50,7 @@
 - name: ---- setting up firewall and opening port 5000 ----
   ufw:
     rule: allow
-    port: 5000
+    port: '5000'
     proto: tcp
 - name: ---- configure nginx reverse proxy
   template:
