@@ -29,6 +29,9 @@
     source: build
     build:
       path: /opt/webapp/
+      args:
+        http_proxy: "http://192.168.56.1:12334"
+        https_proxy: "http://192.168.56.1:12334"
     force_source: yes
 - name: ---- run application container ----
   docker_container:
