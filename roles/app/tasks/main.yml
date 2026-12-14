@@ -55,16 +55,16 @@
 - name: ---- configure nginx reverse proxy
   template:
     src: nginx.conf.j2
-    dest: /etc/nginx/sites_available/webapp
+    dest: /etc/nginx/sites-available/webapp
   notify: nginx reload
 - name: ---- setting up nginx ----
   file:
-    src: /etc/nginx/sites_available/webapp
-    dest: /etc/nginx/sites_enabled/webapp
+    src: /etc/nginx/sites-available/webapp
+    dest: /etc/nginx/sites-enabled/webapp
     state: link
   notify: nginx reload
 - name: ----- remove default nginx web
   file:
-    path: /etc/nginx/sites_enabled/default
+    path: /etc/nginx/sites-enabled/default
     state: absent
   notify: nginx reload
