@@ -3,6 +3,9 @@ stages:
   - lint
   - deploy
 
+variables:
+  ANSIBLE_ALLOW_WORLD_READABLE_TMPFILES: "True"
+
 syntax_check:
   stage: lint
   script:
