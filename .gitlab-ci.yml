@@ -6,11 +6,11 @@ stages:
 syntax_check:
   stage: lint
   script:
-    - ansible_playbook --syntax-check --vault-password-file /home/gitlab-runner/.vault-pass
+    - ansible-playbook site.yml --syntax-check --vault-password-file /home/gitlab-runner/.vault-pass
 
 deploy_infra:
   stage: deploy
   script:
-    - ansible_playbook --vault-password-file /home/gitlab-runner/.vault-pass
+    - ansible-playbook site.yml --vault-password-file /home/gitlab-runner/.vault-pass
   only:
     - main
